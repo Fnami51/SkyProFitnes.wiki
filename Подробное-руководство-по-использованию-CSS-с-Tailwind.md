@@ -11,35 +11,43 @@ npm install -D tailwindcss@latest postcss@latest autoprefixer@latest
 
 Настройте пути к вашим шаблонам в tailwind.config.js:
 
-`module.exports = {`
-  `content: ["./src/**/*.{html,js}"],`
-  `theme: {`
-    `extend: {},`
-  `},`
-  `plugins: [],`
-`}`
+`
+module.exports = {
+  content: ["./src/**/*.{html,js}"],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+}
+`
 Это указывает Tailwind, где искать классы для оптимизации.
 
 Создайте основной CSS файл (например, src/input.css) и добавьте директивы Tailwind:
 
-`@tailwind base;`
-`@tailwind components;`
-`@tailwind utilities;`
+`
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+`
 Эти директивы включают базовые стили Tailwind, стили компонентов и утилиты в ваш проект.
 
 Настройте скрипт сборки в вашем package.json:
 
-`"scripts": {`
-  `"build": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch"`
-`}`
+`
+"scripts": {
+  "build": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch"
+}
+`
 Этот скрипт компилирует ваш CSS и пересобирает его при изменениях.
 
 ## 2. Использование утилит Tailwind
 Утилиты Tailwind - это предопределенные классы, которые вы можете использовать непосредственно в HTML:
 
-`<div class="bg-blue-500 text-white p-4 rounded hover:bg-blue-700 transition duration-300">`
-  `Это блок с Tailwind классами`
-`</div>`
+`
+<div class="bg-blue-500 text-white p-4 rounded hover:bg-blue-700 transition duration-300">
+  Это блок с Tailwind классами
+</div>
+`
 В этом примере:
 
 bg-blue-500 устанавливает синий цвет фона
@@ -54,23 +62,25 @@ transition duration-300 добавляет плавный переход
 ### Использование @layer
 @layer используется для объявления пользовательских стилей в определенном "слое" Tailwind:
 
-`@layer base {`
-  `h1 {`
-    `@apply text-2xl font-bold mb-4;`
-  `}`
-`}`
+`
+@layer base {
+  h1 {
+    @apply text-2xl font-bold mb-4;
+  }
+}
 
-`@layer components {`
-  `.btn {`
-    `@apply py-2 px-4 rounded transition duration-300;`
-  `}`
-`}`
+@layer components {
+  .btn {
+    @apply py-2 px-4 rounded transition duration-300;
+  }
+}
 
-`@layer utilities {`
-  `.text-shadow {`
-    `text-shadow: 2px 2px 4px rgba(0,0,0,0.5);`
-  `}`
-`}`
+@layer utilities {
+  .text-shadow {
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+  }
+}
+`
 Существует три основных слоя:
 
 base: для базовых стилей, сброса и нормализации
@@ -84,13 +94,15 @@ utilities: для небольших, специфичных классов ут
 ### Использование @apply
 @apply позволяет использовать утилиты Tailwind внутри пользовательских CSS классов:
 
-`.btn-primary {`
-  `@apply bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-700 transition duration-300;`
-`}`
+`
+.btn-primary {
+  @apply bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-700 transition duration-300;
+}
 
-`.card {`
-  `@apply bg-white shadow-lg rounded-lg p-6;`
-`}`
+.card {
+  @apply bg-white shadow-lg rounded-lg p-6;
+}
+`
 ### Преимущества использования @apply:
 
 Создание более сложных компонентов
@@ -101,55 +113,65 @@ utilities: для небольших, специфичных классов ут
 ## 4. Настройка темы
 Вы можете настроить тему Tailwind в файле tailwind.config.js:
 
-`module.exports = {`
-  `theme: {`
-    `extend: {`
-      `colors: {`
-        `'brand-blue': '#1992d4',`
-      `},`
-      `spacing: {`
-        `'72': '18rem',`
-      `},`
-      `fontFamily: {`
-        `'display': ['Oswald', 'sans-serif'],`
-      `},`
-    `},`
-  `},`
-  `// ...`
-`}`
+`
+module.exports = {
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#1992d4',
+      },
+      spacing: {
+        '72': '18rem',
+      },
+      fontFamily: {
+        'display': ['Oswald', 'sans-serif'],
+      },
+    },
+  },
+  // ...
+}
+`
 После этого вы можете использовать новые значения в ваших классах:
 
-`<div class="text-brand-blue font-display p-72">`
-  `Пользовательский стиль`
-`</div>`
+`
+<div class="text-brand-blue font-display p-72">
+  Пользовательский стиль
+</div>
+`
 ## 5. Использование функций и директив
 ### Функция @screen
 Функция @screen позволяет использовать брейкпоинты Tailwind в ваших медиа-запросах:
 
-`@screen md {`
-  `.custom-class {`
-    `@apply text-lg;`
-  `}`
-`}`
+`
+@screen md {
+  .custom-class {
+    @apply text-lg;
+  }
+}
+`
 ### Директива @variants
 Директива @variants позволяет генерировать варианты для ваших собственных утилит:
 
-`@variants hover, focus {`
-  `.custom-utility {`
-    `@apply bg-red-500;`
-  `}`
-`}`
+`
+@variants hover, focus {
+  .custom-utility {
+    @apply bg-red-500;
+  }
+}
+`
 ## 6. Оптимизация для продакшена
 Tailwind автоматически удаляет неиспользуемые стили при сборке для продакшена. Убедитесь, что в вашем tailwind.config.js корректно настроен параметр content:
 
-`module.exports = {`
-  `content: [`
-    `'./src/**/*.html',`
-    `'./src/**/*.js',`
-    `'./src/**/*.jsx',`
-  `],`
-  `// ...`
-`}`
+`
+module.exports = {
+  content: [
+    './src/**/*.html',
+    './src/**/*.js',
+    './src/**/*.jsx',
+  ],
+  // ...
+}
+`
 Для дополнительной оптимизации рассмотрите использование минификатора CSS, например, cssnano.
 
 ## Заключение
