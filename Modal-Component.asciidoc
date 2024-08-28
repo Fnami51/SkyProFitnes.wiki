@@ -1,0 +1,32 @@
+Компонент Modal представляет собой пере используемое модальное окно для различных сценариев: вход, регистрация, сброс пароля и установка нового пароля.
+Пропсы
+
+* isOpen: boolean - контролирует видимость модального окна
+* onClose: () => void - функция для закрытия модального окна
+* type: 'login' | 'register' | 'resetPassword' | 'newPassword' - тип модального окна
+* onSwitchType: (newType: 'login' | 'register') => void - функция для переключения между типами "login" и "register"
+
+## **Пример использования**
+
+import Modal from './components/Modal';
+
+`function App() {`
+  `const [isModalOpen, setIsModalOpen] = useState(false);`
+  `const [modalType, setModalType] = useState('login');`
+
+  `const handleSwitchType = (newType) => {`
+    `setModalType(newType);`
+  `};`
+
+  `return (`
+`  <div>`
+     `<button onClick={() => setIsModalOpen(true)}>Открыть модальное окно</button>`
+     `<Modal`
+       `isOpen={isModalOpen}`
+       `onClose={() => setIsModalOpen(false)}`
+       `type={modalType}`
+       `onSwitchType={handleSwitchType}`
+      `/>`
+   `</div>`
+  `);`
+`}`
